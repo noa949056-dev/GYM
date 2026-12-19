@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Entities/Entities.csproj" />
+  <Project Path="GymBL/GymBL.csproj" />
+  <Project Path="GymDAL/GymDAL.csproj" />
+  <Project Path="Gym_UI/Gym_UI.csproj" />
+  <Project Path="WEB_API/WEB_API.csproj" />
+</Solution>
