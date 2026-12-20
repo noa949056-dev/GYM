@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Gym;
+using System;
 using System.Linq;
 namespace GymDAL
 {
