@@ -1,38 +1,41 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using GymDAL;
 using System.Collections.Generic;
-using System.Text;
-using GymDAL;
-using Gym;
-using Entities;
 
 namespace GymBL
 {
-    public class CustomerBL
+    public class CustomerBL : ICustomerBL
     {
+        private readonly ICustomerDAL _customerDAL;
+
+        // הזרקת תלות של ה-DAL דרך הבנאי
+        public CustomerBL(ICustomerDAL customerDAL)
+        {
+            _customerDAL = customerDAL;
+        }
+
         public List<Entities.Customer> GetCustomers()
-        { 
-            return new CustomerDAL().GetAllCustomers();
+        {
+            return _customerDAL.GetAllCustomers();
         }
 
         public Entities.Customer GetCustomerById(int id)
         {
-            return new CustomerDAL().GetCustomerById(id);
+            return _customerDAL.GetCustomerById(id);
         }
 
         public bool AddCustomer(Entities.Customer customer)
         {
-            return new CustomerDAL().AddCustomer(customer);
+            return _customerDAL.AddCustomer(customer);
         }
 
         public bool UpdateCustomer(Entities.Customer customer)
         {
-            return new CustomerDAL().UpdateCustomer(customer);
+            return _customerDAL.UpdateCustomer(customer);
         }
 
         public bool DeleteCustomer(int id)
         {
-            return new CustomerDAL().DeleteCustomer(id);
+            return _customerDAL.DeleteCustomer(id);
         }
     }
 }

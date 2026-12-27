@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymDAL
 {
-    public class CustomerDAL
+    public class CustomerDAL:ICustomerDAL
     {
 
         //החזרת כל הלקוחות מהמסד נתונים כולל החבילה והאימונים האישיים שלהם
